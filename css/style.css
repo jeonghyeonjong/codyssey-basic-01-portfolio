@@ -1,4 +1,6 @@
-/* 1. CSS 변수 정의 (:root 및 다크 모드) */
+/* =========================================
+   1. CSS 변수 (:root 라이트 모드 / 다크 모드)
+   ========================================= */
 :root {
   --bg-body: #f8fafc;
   --bg-surface: #ffffff;
@@ -11,11 +13,26 @@
   --error: #dc2626;
   --success: #16a34a;
   --shadow-card: 0 4px 14px rgba(15, 23, 42, 0.08);
-  --font-base: system-ui, -apple-system, "Pretendard", "Malgun Gothic", sans-serif;
+  --font-base: system-ui, -apple-system, "Malgun Gothic", sans-serif;
   --space-sm: 0.75rem;
   --space-md: 1.5rem;
   --space-lg: 3.5rem;
   --radius: 12px;
+}
+
+/* 보너스 4: 시스템 다크 모드 자동 감지 (사용자가 light를 수동 지정하지 않은 경우) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-body: #0b1120;
+    --bg-surface: #1e293b;
+    --bg-header-scrolled: rgba(11, 17, 32, 0.92);
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-hover: #0ea5e9;
+    --border: #334155;
+    --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.45);
+  }
 }
 
 [data-theme="dark"] {
@@ -27,10 +44,12 @@
   --accent: #38bdf8;
   --accent-hover: #0ea5e9;
   --border: #334155;
-  --shadow-card: 0 6px 18px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.45);
 }
 
-/* 2. 기본 리셋 */
+/* =========================================
+   2. 기본 초기화 & 공통 레이아웃 (모바일 퍼스트)
+   ========================================= */
 *,
 *::before,
 *::after {
@@ -85,7 +104,21 @@ img {
   margin-bottom: var(--space-md);
 }
 
-/* 3. 헤더 & 네비게이션 (Flexbox, 모바일 퍼스트) */
+/* 스크롤 애니메이션 */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   3. 헤더 & 네비게이션 (Flexbox)
+   ========================================= */
 .site-header {
   position: sticky;
   top: 0;
@@ -111,8 +144,8 @@ img {
 
 .nav-logo {
   font-weight: 800;
-  font-size: 1.2rem;
-  letter-spacing: 0.04em;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
 }
 
 .nav-menu {
@@ -151,15 +184,15 @@ img {
 }
 
 .icon-btn {
-  background: var(--bg-surface);
-  color: var(--text-main);
-  border: 1px solid var(--border);
-  border-radius: 8px;
   width: 40px;
   height: 40px;
-  cursor: pointer;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
   font-size: 1.05rem;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .icon-btn:hover {
@@ -167,7 +200,9 @@ img {
   transform: translateY(-2px);
 }
 
-/* 4. 버튼 & 카드 공통 */
+/* =========================================
+   4. 버튼 & 카드 (hover + transition + box-shadow)
+   ========================================= */
 .btn {
   display: inline-block;
   padding: 0.7rem 1.35rem;
@@ -175,7 +210,7 @@ img {
   font-weight: 700;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .btn-primary {
@@ -211,9 +246,11 @@ img {
   transform: translateY(-4px);
 }
 
-/* 5. 섹션별 레이아웃 */
+/* =========================================
+   5. Hero (타이핑 효과) & About
+   ========================================= */
 .hero-section {
-  min-height: 68vh;
+  min-height: 70vh;
   display: flex;
   align-items: center;
 }
@@ -225,14 +262,32 @@ img {
 }
 
 .hero-title {
-  font-size: 2rem;
-  line-height: 1.3;
+  font-size: 1.85rem;
+  line-height: 1.35;
   margin-bottom: 1rem;
+}
+
+.typing-wrap {
+  color: var(--accent);
+  display: inline-block;
+  min-height: 1.35em;
+}
+
+.typing-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  animation: blink 0.9s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 .hero-desc {
   color: var(--text-muted);
-  max-width: 560px;
+  max-width: 600px;
   margin-bottom: 1.5rem;
 }
 
@@ -254,8 +309,22 @@ img {
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--border);
+  box-shadow: var(--shadow-card);
 }
 
+.about-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.about-text p {
+  color: var(--text-muted);
+}
+
+/* =========================================
+   6. Skills & Projects (Grid + 언어별 필터)
+   ========================================= */
 .skills-grid,
 .projects-grid {
   display: grid;
@@ -263,12 +332,101 @@ img {
   gap: var(--space-md);
 }
 
-.projects-status {
-  color: var(--text-muted);
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   margin-bottom: var(--space-md);
 }
 
-/* 6. 문의 폼 */
+.filter-btn {
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-main);
+  transform: translateY(-1px);
+}
+
+.filter-btn.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.project-desc {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-top: 0.35rem;
+}
+
+.project-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.project-link {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.project-link:hover {
+  text-decoration: underline;
+}
+
+.projects-status {
+  margin-bottom: var(--space-md);
+}
+
+.status-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 2rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  border: 4px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   7. Contact 폼 & 푸터 & 스크롤 탑 버튼
+   ========================================= */
 .contact-form {
   display: flex;
   flex-direction: column;
@@ -292,6 +450,11 @@ img {
   color: var(--text-main);
 }
 
+.form-group input.input-error,
+.form-group textarea.input-error {
+  border-color: var(--error);
+}
+
 .error-msg {
   color: var(--error);
   font-size: 0.85rem;
@@ -303,7 +466,6 @@ img {
   font-weight: 700;
 }
 
-/* 7. 푸터 & 스크롤 탑 버튼 */
 .site-footer {
   border-top: 1px solid var(--border);
   padding-block: 1.5rem;
@@ -318,6 +480,11 @@ img {
   gap: 0.75rem;
 }
 
+.social-links a {
+  font-weight: 600;
+  color: var(--accent);
+}
+
 .scroll-top-btn {
   position: fixed;
   right: 1.25rem;
@@ -325,15 +492,23 @@ img {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid var(--border);
+  border: none;
   background-color: var(--accent);
   color: #ffffff;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   cursor: pointer;
   box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-/* 8. 반응형 브레이크포인트 (태블릿 768px / 데스크톱 1024px) */
+.scroll-top-btn:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   8. 반응형 브레이크포인트 (768px / 1024px)
+   ========================================= */
 @media (min-width: 768px) {
   .hamburger-btn {
     display: none;
@@ -355,7 +530,7 @@ img {
   }
 
   .hero-title {
-    font-size: 2.6rem;
+    font-size: 2.4rem;
   }
 }
 
@@ -365,6 +540,6 @@ img {
   }
 
   .hero-title {
-    font-size: 3rem;
+    font-size: 2.85rem;
   }
 }

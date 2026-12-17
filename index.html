@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>정현종 | AI &amp; 바이브코딩 메이커 포트폴리오</title>
+  <title>정현종 | R&amp;D 행정 × AI 포트폴리오</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <!-- 1. Header & Navigation (Flexbox) -->
   <header class="site-header" id="siteHeader">
-    <nav class="navbar container" aria-label="메인 내비게이션">
-      <a href="#hero" class="nav-logo">HJ.DEV</a>
+    <nav class="navbar container" aria-label="메인 네비게이션">
+      <a href="#hero" class="nav-logo">HYEONJONG.DEV</a>
 
       <ul class="nav-menu" id="navMenu">
         <li><a href="#hero" class="nav-link">Home</a></li>
@@ -33,13 +32,18 @@
   </header>
 
   <main>
-    <!-- 2. Hero 섹션 -->
     <section id="hero" class="section hero-section">
       <div class="container hero-content">
-        <p class="hero-eyebrow">AI · Vibe Coding · Automation</p>
-        <h1 class="hero-title">안녕하세요, 아이디어를 직접 만드는<br>정현종입니다.</h1>
-        <p class="hero-desc" id="heroSubtitle">
-          Godot 4 게임 개발, 리눅스 홈 인프라 구축, 파이썬 자동화까지 직접 부딪히며 결과물을 만듭니다.
+        <p class="hero-eyebrow">R&amp;D Administration × AI &amp; Web Automation</p>
+        <h1 class="hero-title">
+          안녕하세요, 정현종입니다.<br>
+          <span class="typing-wrap">
+            <span id="typingText" class="typing-text"></span><span class="typing-cursor" aria-hidden="true">|</span>
+          </span>
+        </h1>
+        <p class="hero-desc">
+          국가 R&amp;D 연구행정 실무 경험에 AI와 웹 자동화 기술을 결합해,
+          반복 업무의 병목을 줄이고 데이터 기반으로 문제를 해결하는 하이브리드 실무자를 지향합니다.
         </p>
         <div class="hero-cta">
           <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
@@ -48,77 +52,70 @@
       </div>
     </section>
 
-    <!-- 3. About 섹션 -->
     <section id="about" class="section reveal">
       <div class="container">
         <h2 class="section-title">About Me</h2>
         <div class="about-grid">
           <figure class="about-photo-wrap">
-            <img src="images/profile.svg" alt="정현종 개발자 프로필 일러스트" class="about-photo">
+            <img src="images/profile.svg" alt="정현종 프로필 이니셜 아바타" class="about-photo">
           </figure>
           <div class="about-text">
-            <h3>문제 해결을 코드로 옮기는 메이커</h3>
+            <h3>현장의 행정 프로세스를 기술로 연결합니다</h3>
             <p>
-              현업의 반복 업무를 자동화하고, 남는 하드웨어를 리눅스 서버와 자작 게임 콘솔로 개조하며
-              소프트웨어의 동작 원리를 밑바닥부터 익히고 있습니다.
+              연구개발 과제 관리와 규정 기반의 행정 실무를 수행하며, 현장에서 발생하는 비효율을
+              소프트웨어와 AI 도구로 직접 개선하는 역량을 키우고 있습니다.
             </p>
             <p>
-              현재 대전 코디세이 AI올인원 본과정에서 웹 프론트엔드부터 AI 모델·에이전트까지
-              단계별로 탄탄하게 쌓아가고 있습니다.
+              외부 프레임워크에 의존하기 전에 HTML·CSS·JavaScript의 동작 원리와
+              이벤트-상태-렌더링 흐름을 기초부터 탄탄하게 다지고 있습니다.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. Skills 섹션 -->
     <section id="skills" class="section reveal">
       <div class="container">
         <h2 class="section-title">Skills</h2>
         <div class="skills-grid">
-          <article class="card skill-card">
-            <h3>Web Core</h3>
-            <p>Semantic HTML5, Responsive CSS3 (Flex/Grid), Vanilla JavaScript (ES6+)</p>
+          <article class="card">
+            <h3>HTML5</h3>
+            <p>시맨틱 마크업 구조 설계, 이미지 alt 및 폼 label-id 웹 접근성 준수</p>
           </article>
-          <article class="card skill-card">
-            <h3>Game &amp; Automation</h3>
-            <p>Godot 4 (GDScript), Python, C#, 업무 자동화 스크립트</p>
+          <article class="card">
+            <h3>CSS3</h3>
+            <p>CSS 변수 기반 라이트/다크 테마, 모바일 퍼스트 반응형, Flexbox &amp; Grid 레이아웃</p>
           </article>
-          <article class="card skill-card">
-            <h3>Infra &amp; Tools</h3>
-            <p>Linux (Ubuntu), Docker, Git / GitHub, Tailscale, AI API 연동</p>
+          <article class="card">
+            <h3>JavaScript (ES6+)</h3>
+            <p>DOM 조작, 이벤트 위임·처리, 비동기 fetch/async-await API 연동, 상태 기반 렌더링</p>
+          </article>
+          <article class="card">
+            <h3>Python &amp; R&amp;D Automation</h3>
+            <p>Docker 컨테이너 환경 구성, Git 버전 관리, 파이썬 기반 업무 자동화 및 데이터 정리</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 5. Projects 섹션 (GitHub API 연동 영역) -->
     <section id="projects" class="section reveal">
       <div class="container">
         <h2 class="section-title">Projects</h2>
-        <p class="section-sub">GitHub API와 연동해 공개 저장소를 자동으로 불러옵니다.</p>
+        <p class="section-sub">GitHub API에서 공개 저장소 목록을 실시간으로 불러오며, 언어별로 필터링할 수 있습니다.</p>
 
-        <!-- (보너스 과제용) 언어 필터 버튼이 들어갈 자리 -->
-        <div id="projectFilters" class="filter-bar" aria-label="프로젝트 언어 필터"></div>
-
-        <!-- 로딩 / 에러 / 빈 상태 UI 표시 영역 -->
-        <div id="projectsStatus" class="projects-status" role="status" aria-live="polite">
-          <p>2주차에 GitHub API를 연결하면 이곳에 프로젝트 카드가 렌더링됩니다.</p>
-        </div>
-
-        <!-- 카드 리스트 그리드 (CSS Grid: auto-fit, minmax) -->
+        <div id="projectFilters" class="project-filters" role="group" aria-label="언어별 프로젝트 필터"></div>
+        <div id="projectsStatus" class="projects-status" role="status" aria-live="polite"></div>
         <div id="projectsGrid" class="projects-grid"></div>
       </div>
     </section>
 
-    <!-- 6. Contact 섹션 -->
     <section id="contact" class="section reveal">
       <div class="container">
         <h2 class="section-title">Contact</h2>
         <form id="contactForm" class="contact-form card" novalidate>
           <div class="form-group">
             <label for="nameInput">이름</label>
-            <input type="text" id="nameInput" name="name" placeholder="홍길동" required>
+            <input type="text" id="nameInput" name="name" placeholder="이름을 입력해 주세요" required>
             <span class="error-msg" id="nameError" aria-live="polite"></span>
           </div>
 
@@ -130,7 +127,7 @@
 
           <div class="form-group">
             <label for="messageInput">메시지</label>
-            <textarea id="messageInput" name="message" rows="5" placeholder="문의 내용을 입력해 주세요." required></textarea>
+            <textarea id="messageInput" name="message" rows="5" placeholder="문의 내용을 입력해 주세요" required></textarea>
             <span class="error-msg" id="messageError" aria-live="polite"></span>
           </div>
 
@@ -141,17 +138,17 @@
     </section>
   </main>
 
-  <!-- 7. Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; 2026 Jeong Hyeonjong. All rights reserved.</p>
+      <p>&copy; 2026 정현종. All rights reserved.</p>
       <div class="social-links">
         <a href="https://github.com/jeonghyeonjong" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </footer>
 
-  <!-- 스크롤 탑 버튼 (300px 이상에서 표시 예정) -->
-  <button type="button" id="scrollTopBtn" class="scroll-top-btn hidden" aria-label="맨 위로 이동">↑</button>
+  <button type="button" id="scrollTopBtn" class="scroll-top-btn hidden" aria-label="맨 위로 이동">
+    ↑
+  </button>
 </body>
 </html>
