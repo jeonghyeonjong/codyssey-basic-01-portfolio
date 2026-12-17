@@ -11,7 +11,7 @@ const TYPING_PHRASES = [
   '기초 원리부터 탄탄히 쌓아가고 있습니다.',
 ];
 
-// 보너스 4: 시스템 다크 모드 감지 (저장된 사용자 설정 우선)
+// 시스템 다크 모드 감지 (localStorage 저장값 우선, 없으면 OS 설정 반영)
 const systemDarkMedia = window.matchMedia('(prefers-color-scheme: dark)');
 
 const getInitialTheme = () => {
@@ -45,7 +45,6 @@ const state = {
 // =========================================
 const headerEl = document.querySelector('#siteHeader');
 const navMenuEl = document.querySelector('#navMenu');
-const navLinks = document.querySelectorAll('.nav-link');
 const themeToggleBtn = document.querySelector('#themeToggleBtn');
 const hamburgerBtn = document.querySelector('#hamburgerBtn');
 const scrollTopBtn = document.querySelector('#scrollTopBtn');
@@ -90,7 +89,7 @@ const renderMenu = () => {
   hamburgerBtn.setAttribute('aria-expanded', String(state.menuOpen));
 };
 
-// [흐름 2 & 보너스 1] 언어별 필터 버튼 렌더링
+// [흐름 2] 언어별 필터 버튼 렌더링 (클릭 처리는 부모 #projectFilters 이벤트 위임으로 일괄 처리)
 const renderProjectFilters = () => {
   if (state.projectsStatus !== 'success' || state.projects.length === 0) {
     projectFiltersEl.innerHTML = '';
@@ -107,18 +106,10 @@ const renderProjectFilters = () => {
       return `<button type="button" class="filter-btn${activeClass}" data-lang="${escapeHtml(lang)}" aria-pressed="${isActive}">${escapeHtml(lang)}</button>`;
     })
     .join('');
-
-  const filterButtons = projectFiltersEl.querySelectorAll('.filter-btn');
-  filterButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.selectedLanguage = btn.dataset.lang || 'All';
-      renderProjectFilters();
-      renderProjects();
-    });
-  });
 };
 
 // [흐름 3] API 상태 & 선택된 언어 -> Projects 섹션 렌더링
+// (에러 상태의 동적 #retryBtn 클릭은 부모 #projectsStatus 이벤트 위임으로 처리)
 const renderProjects = () => {
   if (state.projectsStatus === 'loading') {
     projectsGridEl.innerHTML = '';
@@ -139,14 +130,10 @@ const renderProjects = () => {
         <button type="button" id="retryBtn" class="btn btn-primary">다시 시도</button>
       </div>
     `;
-    const retryBtn = document.querySelector('#retryBtn');
-    if (retryBtn) {
-      retryBtn.addEventListener('click', fetchProjects);
-    }
     return;
   }
 
-  // 보너스 1: 선택된 언어로 array.filter() 적용
+  // filter -> map -> join('') -> DOM 삽입 순으로 카드 목록 렌더링
   const visibleProjects =
     state.selectedLanguage === 'All'
       ? state.projects
@@ -248,12 +235,11 @@ const fetchProjects = async () => {
 };
 
 // =========================================
-// 5. 보너스 2: Hero 타이핑 효과
+// 5. Hero 타이핑 효과
 // =========================================
 const startTypingEffect = () => {
   if (!typingTextEl) return;
 
-  // 모션 축소 환경 설정 시 첫 문구 고정 표시
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     typingTextEl.textContent = TYPING_PHRASES[0];
     return;
@@ -313,7 +299,7 @@ const validateField = (fieldName, value) => {
 };
 
 // =========================================
-// 7. 이벤트 리스너 연결
+// 7. 이벤트 리스너 연결 (이벤트 분리 & 이벤트 위임 적용)
 // =========================================
 
 // 다크 모드 토글 + localStorage 저장
@@ -323,7 +309,7 @@ themeToggleBtn.addEventListener('click', () => {
   renderTheme();
 });
 
-// 보너스 4: 수동 설정이 없을 때 OS 다크 모드 변경 실시간 반영
+// 수동 설정이 없을 때 OS 다크 모드 변경 실시간 반영
 systemDarkMedia.addEventListener('change', (event) => {
   if (!localStorage.getItem('theme')) {
     state.theme = event.matches ? 'dark' : 'light';
@@ -337,20 +323,39 @@ hamburgerBtn.addEventListener('click', () => {
   renderMenu();
 });
 
-// 네비게이션 부드러운 스크롤 + 모바일 메뉴 자동 닫기
-navLinks.forEach((link) => {
-  link.addEventListener('click', (event) => {
-    event.preventDefault();
-    const targetId = link.getAttribute('href');
-    const targetSection = document.querySelector(targetId);
+// [이벤트 위임 1] 네비게이션 메뉴(#navMenu) 부모 1곳에 공통 리스너 등록
+navMenuEl.addEventListener('click', (event) => {
+  const link = event.target.closest('.nav-link');
+  if (!link) return;
 
-    if (targetSection) {
-      targetSection.scrollIntoView({ behavior: 'smooth' });
-    }
+  event.preventDefault();
+  const targetId = link.getAttribute('href');
+  const targetSection = document.querySelector(targetId);
 
-    state.menuOpen = false;
-    renderMenu();
-  });
+  if (targetSection) {
+    targetSection.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  state.menuOpen = false;
+  renderMenu();
+});
+
+// [이벤트 위임 2] 동적 생성되는 언어별 필터 버튼(#projectFilters) 공통 리스너 등록
+projectFiltersEl.addEventListener('click', (event) => {
+  const filterBtn = event.target.closest('.filter-btn');
+  if (!filterBtn) return;
+
+  state.selectedLanguage = filterBtn.dataset.lang || 'All';
+  renderProjectFilters();
+  renderProjects();
+});
+
+// [이벤트 위임 3] API 에러 시 동적 생성되는 재시도 버튼(#projectsStatus) 공통 리스너 등록
+projectsStatusEl.addEventListener('click', (event) => {
+  const retryBtn = event.target.closest('#retryBtn');
+  if (!retryBtn) return;
+
+  fetchProjects();
 });
 
 // 스크롤 60px 헤더 배경 전환 + 300px 스크롤 탑 버튼 표시
