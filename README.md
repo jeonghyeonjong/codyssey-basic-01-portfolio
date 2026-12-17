@@ -112,3 +112,31 @@
 
 ### 다크 모드 화면
 ![다크 모드 화면](images/screenshot-dark.png)
+
+---
+
+## 6. 인터랙션 실제 브라우저 동작 검증 (캡처 및 DevTools 로그)
+
+배포된 GitHub Pages(`https://jeonghyeonjong.github.io/codyssey-basic-01-portfolio/`)를 최신 Chrome 브라우저에서 직접 실행해 햄버거 메뉴 토글, 스크롤 헤더 전환(60px), `IntersectionObserver` 등장 애니메이션(`threshold: 0.2`), 스크롤 탑 버튼(300px) 동작을 검증했습니다.
+
+### 1) 인터랙션 동작 캡처
+
+#### 모바일 햄버거 메뉴 토글 (`classList.toggle('active')`)
+![모바일 햄버거 메뉴 펼침 화면](images/screenshot-hamburger.png)
+
+#### 스크롤 300px 이상 동작 (헤더 `.scrolled` 전환 · `.reveal.visible` 등장 · 우측 하단 `↑` 탑 버튼 노출)
+![스크롤 애니메이션 및 탑 버튼 동작 화면](images/screenshot-scroll.png)
+
+### 2) Chrome DevTools Console DOM 상태 검증 로그
+
+    [1. 햄버거 열기] { active: true, ariaExpanded: 'true' }
+    [1. 햄버거 닫기] { active: false, ariaExpanded: 'false' }
+    [2. 스크롤 500px] { scrollY: 500, headerScrolled: true, scrollTopVisible: true, revealedSections: 2 }
+    [3. 탑 버튼 복귀] { scrollY: 0, headerScrolled: false, scrollTopHidden: true }
+
+| 검증 항목 | 확인된 브라우저 동작 및 DOM 변화 | 결과 |
+| --- | --- | --- |
+| 햄버거 메뉴 토글 | `#hamburgerBtn` 클릭 시 `#navMenu.active` 토글 및 `aria-expanded` 값(`true`/`false`) 전환 | 정상 |
+| 스크롤 헤더 전환 (60px) | `window.scrollY >= 60` 도달 시 `#siteHeader.scrolled` 적용, 최상단 복귀 시 해제 | 정상 |
+| 스크롤 애니메이션 (`0.2`) | `IntersectionObserver` 감지 시 `.reveal` 요소에 `.visible` 클래스 부여 후 `unobserve` | 정상 |
+| 스크롤 탑 버튼 (300px) | `window.scrollY >= 300`에서 `.hidden` 제거되어 노출, 클릭 시 `scrollY: 0`으로 부드럽게 복귀 | 정상 |
