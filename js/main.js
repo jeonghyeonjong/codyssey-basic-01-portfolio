@@ -186,7 +186,7 @@ const renderForm = () => {
   messageInput.classList.toggle('input-error', Boolean(message));
 
   if (state.formSubmitted) {
-    formSuccessEl.textContent = '메시지가 성공적으로 접수되었습니다. 감사합니다!';
+    formSuccessEl.textContent = '입력 검증에 성공했습니다! (정적 페이지 데모 폼이므로 실제 전송·저장은 수행되지 않습니다.)';
     formSuccessEl.classList.remove('hidden');
   } else {
     formSuccessEl.textContent = '';

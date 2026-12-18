@@ -20,7 +20,7 @@
   --radius: 12px;
 }
 
-/* 보너스 4: 시스템 다크 모드 자동 감지 (사용자가 light를 수동 지정하지 않은 경우) */
+/* 보너스 과제(원본 #4 / 4종 중 3종 구현): 시스템 다크 모드 자동 감지 (사용자가 light를 수동 지정하지 않은 경우) */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg-body: #0b1120;
@@ -91,6 +91,7 @@ img {
 
 .section {
   padding-block: var(--space-lg);
+  scroll-margin-top: 72px; /* 64px sticky 헤더 아래로 앵커 이동 시 섹션 제목 가림 방지 */
 }
 
 .section-title {

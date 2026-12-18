@@ -10,7 +10,7 @@
 ## 1. 프로젝트 구조 및 파일별 책임
 
     .
-    ├── index.html          # 시맨틱 마크업 기반 문서 뼈대 및 6개 섹션·접근성 속성 정의
+    ├── index.html          # 시맨틱 마크업 기반 문서 뼈대(5개 <section> + <footer>, 총 6개 영역) 및 접근성 속성 정의
     ├── css/
     │   └── style.css       # CSS 변수(:root/다크모드), 모바일 퍼스트 스타일, Flexbox·Grid 레이아웃 담당
     ├── js/
@@ -40,9 +40,9 @@
 
 ### 1) 시맨틱 마크업 & 접근성 선택 기준
 - `<header>` / `<nav>`: 상단 고정 헤더와 메인 네비게이션 영역을 명확히 구분
-- `<main>` / `<section>`: 문서의 핵심 본문을 감싸고 Hero·About·Skills·Projects·Contact를 주제별 섹션으로 분리
+- `<main>` / `<section>`: 문서의 핵심 본문을 감싸고 Hero·About·Skills·Projects·Contact **5개 `<section>`**으로 주제별 분리
 - `<article>`: 기술 스택 카드와 GitHub 프로젝트 카드처럼 독립적으로 재사용 가능한 콘텐츠 단위 표현
-- `<footer>`: 저작권 및 외부 소셜 링크 영역 구분
+- `<footer>`: 저작권 및 외부 소셜 링크 영역 구분 (위 5개 `<section>`과 합쳐 필수 6개 구성 영역 완성)
 - 모든 이미지에 대체 텍스트(`alt`)를 부여하고, 모든 폼 입력 요소에 `<label for>`–`id`를 1:1 매칭
 
 ### 2) CSS 변수(`:root`) 활용 및 테마 결정 우선순위
@@ -66,7 +66,7 @@
 
 ### 5) 6대 인터랙션 및 기준값
 1. **햄버거 메뉴 토글:** `#hamburgerBtn` 클릭 시 `#navMenu`에 `classList.toggle('active')` 적용 및 `aria-expanded` 갱신
-2. **부드러운 스크롤:** `#navMenu` 이벤트 위임으로 앵커 클릭 시 `scrollIntoView({ behavior: 'smooth' })` 이동
+2. **부드러운 스크롤:** `#navMenu` 이벤트 위임으로 앵커 클릭 시 `scrollIntoView({ behavior: 'smooth' })` 이동 (`.section`에 `scroll-margin-top: 72px`을 적용해 64px sticky 헤더 아래로 섹션 제목 가림 방지)
 3. **네비게이션 스타일 전환:** 스크롤 **60px 이상**(`SCROLL_HEADER_THRESHOLD = 60`)에서 `.scrolled` 클래스 토글로 배경·블러 전환
 4. **스크롤 탑 버튼:** 스크롤 **300px 이상**(`SCROLL_TOP_THRESHOLD = 300`)에서 `#scrollTopBtn` 노출, 클릭 시 최상단 부드러운 이동
 5. **다크 모드 유지:** 토글 클릭 시 `state.theme` 변경 + `localStorage` 저장 + `data-theme` 갱신
@@ -81,10 +81,11 @@
   - `403`(시간당 60회 제한) / `!response.ok` / 네트워크 오류(`catch`) → `error` (안내 문구 + `#retryBtn` 재시도 버튼 → 클릭 시 다시 `loading`)
 - **ES6+ 배열 처리 파이프라인 (`filter` → `map` → `join` → DOM 렌더):** 선택된 언어 상태(`state.selectedLanguage`)로 `array.filter()` 필터링 → 구조분해 할당과 템플릿 리터럴 기반 `array.map()`으로 카드 HTML 문자열 생성 → `join('')` 병합 후 `#projectsGrid`에 렌더링
 
-### 7) 보너스 구현 기능 (3종)
-1. **언어별 프로젝트 필터링:** `array.filter()`와 `#projectFilters` 이벤트 위임으로 주 언어별 카드 실시간 필터링
-2. **Hero 타이핑 효과:** 소개 문구 순차 출력·삭제 루프 (`prefers-reduced-motion` 접근성 대응 포함)
-3. **시스템 다크 모드 자동 감지:** CSS `@media (prefers-color-scheme: dark)` 및 JS `matchMedia` 이벤트 실시간 연동
+### 7) 보너스 구현 기능 (원본 4종 중 3종 구현)
+- **원본 보너스 #1 — 언어별 프로젝트 필터링:** `array.filter()`와 `#projectFilters` 이벤트 위임으로 주 언어별 카드 실시간 필터링
+- **원본 보너스 #2 — Hero 타이핑 효과:** 소개 문구 순차 출력·삭제 루프 (`prefers-reduced-motion` 접근성 대응 포함)
+- **원본 보너스 #4 — 시스템 다크 모드 자동 감지:** CSS `@media (prefers-color-scheme: dark)` 및 JS `matchMedia` 이벤트 실시간 연동
+- *(원본 보너스 #3 'Formspree/EmailJS 실제 이메일 전송'은 외부 서비스 연동 없이 정적 페이지로 완결하기 위해 미구현)*
 
 ---
 
@@ -98,7 +99,9 @@
 | 모바일 메뉴 | `#hamburgerBtn` click / `#navMenu` 위임 click | `state.menuOpen` | `renderMenu()` |
 | GitHub API | `init()` / `#projectsStatus` 위임 `#retryBtn` click | `state.projectsStatus`, `state.projects`, `state.projectsErrorMessage` | `renderProjectFilters()`, `renderProjects()` |
 | 언어별 필터 | `#projectFilters` 위임 `.filter-btn` click | `state.selectedLanguage` | `renderProjectFilters()`, `renderProjects()` |
-| 문의 폼 검증 | `input` 실시간 입력 / `submit` (`preventDefault`) | `state.formErrors`, `state.formSubmitted` | `renderForm()` |
+| 문의 폼 검증 | `input` 실시간 입력 / `submit` (`preventDefault`, 데모 검증 성공 표시) | `state.formErrors`, `state.formSubmitted` | `renderForm()` |
+
+> **문의 폼 동작 범위:** Contact 폼은 클라이언트 측 필수값·이메일 형식 검증과 `event.preventDefault()` 이후 검증 성공(데모 완료) 메시지 표시까지 구현되어 있으며, 별도 백엔드나 외부 메일 서비스 연동 없이 실제 전송·저장은 수행하지 않습니다.
 
 ---
 
